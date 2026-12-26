@@ -1,0 +1,103 @@
+{
+  "source": "https://github.com/Rafa556ty/showroom-to-supercar",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "GitHub source",
+      "outcome": "Imported original game client and home route",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schema",
+      "source": "GitHub source",
+      "outcome": "No app-owned backend or account service detected; original offline game behavior preserved",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "GitHub source",
+      "outcome": "No app-owned backend or account service detected; original offline game behavior preserved",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "auth identities",
+      "source": "GitHub source",
+      "outcome": "No app-owned backend or account service detected; original offline game behavior preserved",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "authorization",
+      "source": "GitHub source",
+      "outcome": "No app-owned backend or account service detected; original offline game behavior preserved",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "GitHub source",
+      "outcome": "113 assets downloaded and uploaded to current project; references rewritten",
+      "status": "verified",
+      "next_action": "Verify cars in runtime"
+    },
+    {
+      "capability": "external providers",
+      "source": "GitHub source",
+      "outcome": "No app-owned backend or account service detected; original offline game behavior preserved",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "GitHub source",
+      "outcome": "No app-owned backend or account service detected; original offline game behavior preserved",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "callbacks",
+      "source": "GitHub source",
+      "outcome": "No app-owned backend or account service detected; original offline game behavior preserved",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "GitHub source",
+      "outcome": "No app-owned backend or account service detected; original offline game behavior preserved",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "GitHub source",
+      "outcome": "No app-owned backend or account service detected; original offline game behavior preserved",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "GitHub source",
+      "outcome": "No app-owned backend or account service detected; original offline game behavior preserved",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "cutover",
+      "source": "GitHub source",
+      "outcome": "Preview imported; original published site not modified",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "verification",
+      "source": "GitHub source",
+      "outcome": "Menu exercised and 22 tests pass; car-by-car runtime checks in progress",
+      "status": "pending",
+      "next_action": "Verify all 20 cars in lobby"
+    }
+  ]
+}
