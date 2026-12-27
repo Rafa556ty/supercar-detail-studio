@@ -32,7 +32,7 @@ export function partKind(name) {
  if (/seat|seatbelt|bucket/.test(compact)) return 'seat';
  if (/door/.test(compact) && /(left|driver|lf|fl)/.test(compact)) return 'left-door';
  if (/door/.test(compact) && /(right|passenger|rf|fr)/.test(compact)) return 'right-door';
- if (/dashboard|dash|center.?console|console|cockpit|interior|cabin_(?:leather|suede)|(?:^|[_\s])int(?:[_\s]|$)/i.test(raw)) return 'interior';
+ if (/dashboard|dash|center.?console|console|cockpit|interior|cabin|(?:^|[_\s])int(?:[_\s]|$)/i.test(raw)) return 'interior';
  return '';
 }
 
