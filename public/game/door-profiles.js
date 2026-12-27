@@ -28,11 +28,12 @@ const DEFAULT_DOOR_PROFILE = { rear: .42, inset: .16, shoulder: .64, top: .97 };
 
 export function partKind(name) {
  const raw = String(name ?? '');
- const compact = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
+ const normalized = raw.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+ const compact = normalized.replace(/_/g, '');
  if (/seat|seatbelt|bucket/.test(compact)) return 'seat';
- if (/door/.test(compact) && /(left|driver|lf|fl)/.test(compact)) return 'left-door';
- if (/door/.test(compact) && /(right|passenger|rf|fr)/.test(compact)) return 'right-door';
- if (/dashboard|dash|center.?console|console|cockpit|interior|cabin|(?:^|[_\s])int(?:[_\s]|$)/i.test(raw)) return 'interior';
+ if (/door/.test(compact) && /(left|driver|lf|fl|doorl|_l(?:_|$))/.test(normalized)) return 'left-door';
+ if (/door/.test(compact) && /(right|passenger|rf|fr|doorr|_r(?:_|$))/.test(normalized)) return 'right-door';
+ if (/dashboard|dash|center.?console|console|cockpit|interior|cabin|(?:^|[_\\s])int(?:[_\\s]|$)/i.test(raw)) return 'interior';
  return '';
 }
 
