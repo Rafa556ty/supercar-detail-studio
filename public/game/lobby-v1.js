@@ -1068,7 +1068,14 @@ export async function runLobby({ scene: s3, audio, surface, car: carKey, eyes, l
             open() { setDoor(true); state.doorT=1; door.set(1); update(.016); },
             close() { setDoor(false); state.doorT=0; door.set(0); update(.016); },
             seat() { state.mode="seated"; state.doorOpen=true; state.doorT=1; door.set(1); update(.016); },
-            inspect() { state.mode="walk"; state.px=state.cx-3.8; state.pz=state.cz+.8; look.yaw=1.36; look.pitch=-.17; update(.016); },
+            inspect() {
+                state.mode="walk";
+                car.updateMatrixWorld(true);
+                tmp2.set(-dims.half-1.2, 0, (dims.doorFront+dims.doorRear)/2).applyMatrix4(car.matrixWorld);
+                state.px=tmp2.x; state.pz=tmp2.z;
+                look.yaw=state.heading-Math.PI/2; look.pitch=-.17;
+                update(.016);
+            },
             step(seconds) { for(let t=0;t<seconds;t+=.05) update(.05); s3.gfx.render(); }
         };
         window.__three = {gl:s3.renderer,scene:s3.scene,camera:s3.camera};
