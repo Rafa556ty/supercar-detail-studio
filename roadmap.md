@@ -5,4 +5,20 @@
   - Mustang RTR: abertura, entrada e fechamento conferidos; imagem externa e cabine examinadas. Revisão visual completa ainda pendente.
   - Pagani Utopia: ajuste aplicado; abertura, entrada e fechamento passaram. Imagem examinada: formato da porta ainda inadequado, revisão não concluída.
   - Pagani Huayra: abertura, entrada e fechamento passaram. Imagem examinada: recorte da porta ainda inadequado; bancos sem identificação separada no modelo, revisão não concluída.
-  - Demais 17 carros: conferência individual pendente.
+  - Lamborghini Revuelto: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Lamborghini SVJ: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Lamborghini Huracán EVO: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Lamborghini Urus: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Lamborghini Veneno: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Aston Martin Valhalla: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Aston Martin Valkyrie: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Ferrari LaFerrari: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Bugatti Chiron: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Bugatti Chiron SS300: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Bugatti Tourbillon: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Bugatti La Voiture Noire: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Koenigsegg Jesko: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - Dodge Demon: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - BMW M2: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - BMW M4 Competition: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
+  - BMW M8 Competition: abertura, entrada e fechamento passaram no navegador; imagem externa capturada e examinada em conjunto. Recorte e bancos ainda não aprovados individualmente; revisão não concluída.
