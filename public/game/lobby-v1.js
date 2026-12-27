@@ -1,4 +1,4 @@
-import { doorOutline, outlineDistances } from "./door-profiles.js";
+import { doorOutline, outlineDistances, partKind } from "./door-profiles.js";
 // Free-drive lobby: the player starts on foot in the dealership lot, opens the
 // driver's door of the car they picked, gets in, finds the start button, starts
 // the engine, shuts the door and drives out to the highway.
@@ -136,8 +136,17 @@ function scanCar(s3, eye, dims, kind, spot, carKey) {
     };
     const parts = [];
     const meshes = [];
+    const cabinParts = [];
     car.traverse(obj => {
-        if (obj.isMesh && !obj.isInstancedMesh && !obj.isSkinnedMesh && !skip.has(obj) && !Array.isArray(obj.material) && !obj.userData.cabinOnly && obj.geometry?.attributes?.position) meshes.push(obj);
+        if (!obj.isMesh || obj.isInstancedMesh || obj.isSkinnedMesh) return;
+        const materialNames = Array.isArray(obj.material)
+            ? obj.material.map(material => material?.name ?? '').join('|')
+            : obj.material?.name ?? '';
+        const inferredPart = obj.userData.lobbyPart || partKind(`${obj.name}| ${materialNames}`);
+        if (inferredPart) obj.userData.lobbyPart = inferredPart;
+        if (inferredPart === 'seat' || inferredPart === 'interior' || obj.userData.cabinOnly) cabinParts.push(obj);
+        if (!skip.has(obj) && !Array.isArray(obj.material) && !obj.userData.cabinOnly
+            && inferredPart !== 'seat' && inferredPart !== 'interior' && obj.geometry?.attributes?.position) meshes.push(obj);
     });
     // The door outline as planes, so triangles that cross it are split along a clean edge.
     const inner = outline.inner, roofY = Math.max(roof, high + .02);
@@ -221,7 +230,7 @@ function scanCar(s3, eye, dims, kind, spot, carKey) {
         if (hitN.dot(dir) > 0) hitN.negate();
         normal = hitN;
     }
-    return { parts, point, normal, jamb: { ...jamb, NB, low, high, inner } };
+    return { parts, point, normal, jamb: { ...jamb, NB, low, high, inner }, cabinParts };
 }
 
 function subGeometry(source, indices, attrs) {
@@ -630,6 +639,12 @@ export async function runLobby({ scene: s3, audio, surface, car: carKey, eyes, l
     const off = START_SPOTS[START_KIND[carKey] ?? `console`];
     const spot = [eye[0] + off[0], eye[1] + off[1], eye[2] + off[2]];
     const scan = scanCar(s3, eye, dims, kind, spot, carKey);
+    // Register every model's seats and cabin meshes with the renderer so cockpit
+    // visibility is consistent for all cars, not only the Chiron-specific rig.
+    for (const part of scan.cabinParts) {
+        if (!s3.cabinOnly.includes(part)) s3.cabinOnly.push(part);
+        part.visible = false;
+    }
     const door = buildDoor(s3, scan.parts, dims, kind, eye, scan.jamb);
     const buttonStyle = BUTTON_STYLE[carKey] ?? (FLIP.has(carKey) ? `lambo` : `plain`);
     const skipParts = new Set;
@@ -794,6 +809,10 @@ export async function runLobby({ scene: s3, audio, surface, car: carKey, eyes, l
     };
     const seatWorld = (target = new V3) => target.set(eye[0], eye[1], eye[2]).applyMatrix4(car.matrixWorld);
     const enter = () => {
+        if (!state.doorOpen) return;
+        // Do not let the door keep rotating while the camera and player pass
+        // through the doorway; this was the source of several visible intersections.
+        if (state.doorT < 1) state.doorT = 1, door.set(1);
         state.mode = `entering`, state.anim = 0;
         state.from = { x: state.px, y: EYE_HEIGHT, z: state.pz, yaw: look.yaw, pitch: look.pitch };
         look.enabled = false;
@@ -861,7 +880,7 @@ export async function runLobby({ scene: s3, audio, surface, car: carKey, eyes, l
     const cam = s3.camera, euler = new Euler(0, 0, 0, `YXZ`), headEuler = new Euler, q = new Quat, carQ = new Quat, forward = new V3, buttonWorld = new V3, eyeWorld = new V3;
     const setCabin = on => {
         s3.setCockpitGlass?.(on);
-        for (const o of s3.cabinOnly ?? []) o.visible = on || state.doorT > 0;
+        for (const o of s3.cabinOnly ?? []) o.visible = on;
         button.group.visible = on, cover?.show(on);
     };
     const firstPerson = (x, y, z, yaw, pitch) => {
@@ -906,7 +925,10 @@ export async function runLobby({ scene: s3, audio, surface, car: carKey, eyes, l
         // door
         const target = state.doorOpen ? 1 : 0;
         if (state.doorT !== target) state.doorT = clamp(state.doorT + Math.sign(target - state.doorT) * dt / DOOR_TIME, 0, 1), door.set(state.doorT);
-        for (const o of s3.cabinOnly ?? []) o.visible = state.mode === "seated" || state.doorT > 0;
+        const cabinVisible = state.mode === 'seated'
+            || (state.mode === 'entering' && state.anim >= .72)
+            || (state.mode === 'exiting' && state.anim <= .28);
+        for (const o of s3.cabinOnly ?? []) o.visible = cabinVisible;
         if (state.engineAt && state.t >= state.engineAt) state.engine = true, state.engineAt = 0;
         if (cover && state.lid && state.lidT < 1) state.lidT = Math.min(1, state.lidT + dt / LID_TIME), cover.set(state.lidT);
         button.push(state.pressAt ? clamp(1 - Math.abs((state.t - state.pressAt) / .16 - 1), 0, 1) : 0);
@@ -954,7 +976,7 @@ export async function runLobby({ scene: s3, audio, surface, car: carKey, eyes, l
             const seatYaw = state.heading, outYaw = inward ? state.from.yaw : state.heading - Math.PI / 2;
             const seatPitchNow = inward ? seatPitch : state.from.pitch + seatPitch, outPitch = inward ? state.from.pitch : -.05;
             const yaw = angleLerp(outYaw, inward ? seatYaw : seatYaw + state.from.yaw, k), pitch = lerp(outPitch, seatPitchNow, k) - Math.sin(k * Math.PI) * .3;
-            setLens(lerp(66, 72, k), k > .4 ? .03 : .08), setCabin(k > .45);
+            setLens(lerp(66, 72, k), k > .72 ? .05 : .08), setCabin(k > .72);
             firstPerson(x, y, z, yaw, pitch);
             message = ``, sub.textContent = ``;
             if (state.anim >= 1) {

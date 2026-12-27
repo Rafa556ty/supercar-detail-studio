@@ -22,4 +22,19 @@ describe('Portas individuais', () => {
   expect(outlineDistances(outline,-1,1.14,.32).every((d:number)=>d>=0)).toBe(true);
   expect(outlineDistances(outline,-.32,.9,.09).every((d:number)=>d>=0)).toBe(false);
  });
+
+ it.each([
+  ['FrontLeftDoor','left-door'], ['Door_LF','left-door'], ['door_l','left-door'],
+  ['DriverDoorPanel','left-door'], ['FrontRightDoor','right-door'], ['Door_RF','right-door'],
+  ['door_r','right-door'], ['PassengerDoorPanel','right-door'],
+  ['Cabin_Leather','interior'], ['Center_Console','interior'], ['Dashboard_Main','interior'],
+ ])('classifica %s', (name, expected) => {
+  expect(partKind(name)).toBe(expected);
+ });
+ it('usa perfil genérico seguro para modelo novo sem perfil específico',()=>{
+  const outline=doorOutline({doorFront:-1,doorRear:1,sill:.25,height:1.4,body:.9},[0,1,0],'swing','future-car');
+  expect(outline.polygon).toHaveLength(6);
+  expect(outline.rear).toBeCloseTo(.42);
+  expect(outlineDistances(outline,-.8,.5,-.5)).toHaveLength(7);
+ });
 });

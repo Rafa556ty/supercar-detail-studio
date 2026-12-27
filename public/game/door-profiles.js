@@ -18,18 +18,27 @@ export const DOOR_PROFILES = {
  huayra: { rear: .36, inset: .20, shoulder: .64, top: 1 },
  demon: { rear: .48, inset: .14, shoulder: .62, top: .97 },
  m2: { rear: .44, inset: .14, shoulder: .62, top: .97 },
+ bmw: { rear: .44, inset: .14, shoulder: .62, top: .97 },
  'm4-competition': { rear: .44, inset: .14, shoulder: .62, top: .97 },
  'm8-competition': { rear: .45, inset: .16, shoulder: .65, top: .97 }
 };
+
+// Generic profile for legacy and newly added playable models without a bespoke outline.
+const DEFAULT_DOOR_PROFILE = { rear: .42, inset: .16, shoulder: .64, top: .97 };
+
 export function partKind(name) {
- if (/seat|seatbelt/i.test(name)) return 'seat';
- if (/door.*(?:left|_fl_|_lf_|frleft)|left_door|door_l(?:_|\b)|doorlf/i.test(name)) return 'left-door';
- if (/door.*(?:right|_fr_|_rf_|frright)|right_door|door_r(?:_|\b)|doorrf/i.test(name)) return 'right-door';
+ const raw = String(name ?? '');
+ const normalized = raw.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+ const compact = normalized.replace(/_/g, '');
+ if (/seat|seatbelt|bucket/.test(compact)) return 'seat';
+ if (/door/.test(compact) && /(left|driver|lf|fl|doorl|_l(?:_|$))/.test(normalized)) return 'left-door';
+ if (/door/.test(compact) && /(right|passenger|rf|fr|doorr|_r(?:_|$))/.test(normalized)) return 'right-door';
+ if (/dashboard|dash|center.?console|console|cockpit|interior|cabin|(?:^|[_\\s])int(?:[_\\s]|$)/i.test(raw)) return 'interior';
  return '';
 }
+
 export function doorOutline(dims, eye, kind, key) {
- const p = DOOR_PROFILES[key];
- if (!p) throw new Error(`Missing door profile: ${key}`);
+ const p = DOOR_PROFILES[key] ?? DEFAULT_DOOR_PROFILE;
  const front = dims.doorFront, rear = Math.min(dims.doorRear, eye[2] + p.rear);
  const bottom = dims.sill, top = Math.max(bottom + .35, dims.height * p.top);
  const shoulder = bottom + (top - bottom) * p.shoulder, width = rear - front;
