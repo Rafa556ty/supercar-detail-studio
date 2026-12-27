@@ -14,7 +14,7 @@ export const DOOR_PROFILES = {
  tourbillon: { rear: .40, inset: .17, shoulder: .63, top: .98 },
  'voiture-noire': { rear: .42, inset: .16, shoulder: .64, top: .97 },
  jesko: { rear: .40, inset: .19, shoulder: .66, top: .98 },
- 'utopia-roadster': { rear: .34, inset: .22, shoulder: .62, top: .94 },
+ 'utopia-roadster': { rear: .34, inset: .08, shoulder: .85, top: .94 },
  huayra: { rear: .36, inset: .20, shoulder: .64, top: 1 },
  demon: { rear: .48, inset: .14, shoulder: .62, top: .97 },
  m2: { rear: .44, inset: .14, shoulder: .62, top: .97 },

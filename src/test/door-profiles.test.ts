@@ -17,4 +17,9 @@ describe('Portas individuais', () => {
   expect(partKind('seat_FR')).toBe('seat'); expect(partKind('SeatBelt_Geo')).toBe('seat');
   expect(partKind('DoorLF_Interior')).toBe('left-door'); expect(partKind('DoorRF_Interior')).toBe('right-door');
  });
+ it('Utopia: mantém o canto superior traseiro sem um recorte diagonal longo',()=>{
+  const outline=doorOutline({doorFront:-1,doorRear:1,body:1,height:1.4,sill:.25},[-.32,.94,.09],'butterfly','utopia-roadster');
+  expect(outlineDistances(outline,-1,1.14,.32).every((d:number)=>d>=0)).toBe(true);
+  expect(outlineDistances(outline,-.32,.9,.09).every((d:number)=>d>=0)).toBe(false);
+ });
 });
